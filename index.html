@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pal Pal - AFUSIC | Captions</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #caption-box {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #lyrics {
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            color: #ff4757;
+            max-width: 800px;
+        }
+
+        .audio-container {
+            margin-top: 50px;
+            background: #1a1a1a;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        audio {
+            filter: invert(100%) hue-rotate(180deg) brightness(1.5);
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="caption-box">
+        <div id="lyrics">Press Play</div>
+    </div>
+
+    <div class="audio-container">
+        <audio id="mySong" controls>
+            <source src="pal-pal.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <script>
+        const audio = document.getElementById('mySong');
+        const lyricDisplay = document.getElementById('lyrics');
+
+        // Updated with your full lyrics
+        const lyricsData = [
+            { time: 0, text: "...🥀" },
+            { time: 8, text: "Tera mera afsana.... 🥀" },
+            { time: 13, text: "Poora hua na, jaana 🥀" },
+            { time: 17.5, text: "Pal-pal jeena muhaal mera tere bina" },
+            { time: 22, text: "Yeh saare nashe bekaar teri aankhon ke siva" },
+            { time: 26.5, text: "Ghar nahi jaata, main bahar, rehta tera intezaar" },
+            { time: 31, text: "Mere khwabon mein aa na karke 16 singhaar" },
+            { time: 36, text: "Main ab kyun hosh mein aata nahi?" },
+            { time: 37.7, text: "Sukoon yeh dil kyun paata nahi?" },
+            { time: 40, text: "Kyun todun khud se jo the waade?" },
+            { time: 42.5, text: "Ke ab yeh ishq nibhana nahi" },
+            { time: 44.5, text: "Main modun tumse jo yeh chehra" },
+            { time: 47, text: "Dobara nazar milana nahi" },
+            { time: 49.4, text: "Yeh duniya jaane mera dard" },
+            { time: 51.6, text: "Tujhe yeh nazar kyun aata nahi?" },
+            { time: 54, text: "Sohneya, yoon tera sharmana meri jaan na le-le" },
+            { time: 58.4, text: "Kaan ke peechhe zulf chupana, meri jaan, kya kehne!" },
+            { time: 63, text: "Zaalima, tauba tera nakhra! Iske waar kya kehne!" },
+            { time: 67.7, text: "Thaam ke baithe dil ko ghayal, kahin haar na baithein" },
+            { time: 72, text: "Teri nazrein mujhse kya kehti hain, inmein wafa behti hai" },
+            { time: 77.5, text: "Thodi-thodi si raazi, thodi si khafa rehti hain" },
+            { time: 82, text: "Log hain zaalim bade, inmein jafa dekhi hai" },
+            { time: 86.7, text: "Yeh duniya teri nahi, maine tujh mein haya dekhi hai" },
+            { time: 91.2, text: "Jeena muhaal mera tere bina" },
+            { time: 94.9, text: "Yeh saare nashe bekaar teri aankhon ke siva" },
+            { time: 99.7, text: "Ghar nahi jaata, main bahar, rehta tera intezaar" },
+            { time: 104.4, text: "Mere khwabon mein aa na karke 16 singhaar" },
+            { time: 109, text: "Tera-mera afsana... poora hua na, jaana" },
+            { time: 113.6, text: "Hovan band kamre vich kalla..." },
+            { time: 116, text: "Fir vi disda ae parshawan" },
+            { time: 118, text: "Saare puchhde ne mainu, kyun main gallan nahi karda" },
+            { time: 122.5, text: "Kinne sohne ne chehre aithey, dil kyun nahi eh bharda?" },
+            { time: 128.5, text: "Je na deedaar hoya, ohna chir din nahiyo chadhda" },
+            { time: 137, text: "Dil kare dildaariyan, bina gallon saareyan naa' ladhda" },
+            { time: 146.5, text: "Jiddan rang milde ne, ohdan hi aapan mil jaana" },
+            { time: 151, text: "Jiddan phull khilde ne, ohdan hi dona khil jaana" },
+            { time: 155.1, text: "Jiddan rang milde ne, ohdan hi aapan mil jaana" },
+            { time: 160.3, text: "Jiddan phull khilde ne, ohdan hi dona khil jaana" },
+            { time: 166, text: "Tera-mera afsana... Pal-pal jeena muhaal" },
+            { time: 171, text: "Poora hua na, jaana... Yeh saare nashe bekaar" },
+            { time: 175, text: "Hovan band kamre vich kalla... Ghar nahi jaata, main bahar" },
+            { time: 180, text: "Kinne sohne ne chehre... Karke 16 singhaar... 🫶" }
+        ];
+
+        audio.addEventListener('timeupdate', () => {
+            const currentTime = audio.currentTime;
+            let activeLine = lyricsData;
+            
+            for (let i = 0; i < lyricsData.length; i++) {
+                if (currentTime >= lyricsData[i].time) {
+                    activeLine = lyricsData[i];
+                }
+            }
+
+            if (lyricDisplay.innerText !== activeLine.text) {
+                lyricDisplay.style.opacity = 0;
+                lyricDisplay.style.transform = "translateY(5px)";
+                
+                setTimeout(() => {
+                    lyricDisplay.innerText = activeLine.text;
+                    lyricDisplay.style.opacity = 1;
+                    lyricDisplay.style.transform = "translateY(0px)";
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>
